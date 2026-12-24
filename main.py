@@ -4,7 +4,9 @@
 The card image itself is drawn by draw_card.py (Pillow, run at build time)
 and committed as entry.png: a 1024x1024 night-links scorecard showing the
 golfer's name, all ten holes solved, the par of each hole and the byte
-count of each program, 2,068 bytes against a par of 3,540.
+count of each program, 2,061 bytes against a par of 3,540. Every byte
+count was verified locally with the official Wisp Open kit (try.py,
+examples plus 40 random inputs per hole, all right).
 
 This entrypoint uses only the standard library, so it runs in any bare
 Python sandbox: it validates the bundled entry.png (PNG signature, IEND
@@ -26,21 +28,21 @@ EXPECTED_SIZE = (1024, 1024)
 # Bytes are strokes, so every hole is scored against par like a real card.
 GOLFER = "mikeytenji"
 HOLES = [
-    (1, "sum", 170, 96),
-    (2, "fizz", 234, 158),
-    (3, "letters", 227, 149),
-    (4, "say", 250, 166),
-    (5, "roman", 406, 246),
-    (6, "spiral", 238, 196),
-    (7, "life", 511, 302),
-    (8, "factors", 315, 194),
-    (9, "maze", 596, 274),
-    (10, "calc", 593, 287),
+    (1, "sum", 170, 92),
+    (2, "fizz", 234, 145),
+    (3, "letters", 227, 143),
+    (4, "say", 250, 162),
+    (5, "roman", 406, 251),
+    (6, "spiral", 238, 231),
+    (7, "life", 511, 301),
+    (8, "factors", 315, 183),
+    (9, "maze", 596, 275),
+    (10, "calc", 593, 278),
 ]
-assert sum(h[3] for h in HOLES[:5]) == 815  # OUT
-assert sum(h[3] for h in HOLES[5:]) == 1253  # IN
-assert sum(h[3] for h in HOLES) == 2068  # total bytes
-assert sum(h[2] for h in HOLES) == 3540  # total par, 1,472 under
+assert sum(h[3] for h in HOLES[:5]) == 793  # OUT
+assert sum(h[3] for h in HOLES[5:]) == 1268  # IN
+assert sum(h[3] for h in HOLES) == 2061  # total bytes
+assert sum(h[2] for h in HOLES) == 3540  # total par, 1,479 under
 
 
 def validate_png(path):

@@ -20,26 +20,26 @@ W = H = 1024
 # --- round data (verbatim) -------------------------------------------------
 GOLFER = "mikeytenji"
 HOLES = [  # (number, short name, par, bytes)
-    (1, "sum", 170, 96),
-    (2, "fizz", 234, 158),
-    (3, "letters", 227, 149),
-    (4, "say", 250, 166),
-    (5, "roman", 406, 246),
-    (6, "spiral", 238, 196),
-    (7, "life", 511, 302),
-    (8, "factors", 315, 194),
-    (9, "maze", 596, 274),
-    (10, "calc", 593, 287),
+    (1, "sum", 170, 92),
+    (2, "fizz", 234, 145),
+    (3, "letters", 227, 143),
+    (4, "say", 250, 162),
+    (5, "roman", 406, 251),
+    (6, "spiral", 238, 231),
+    (7, "life", 511, 301),
+    (8, "factors", 315, 183),
+    (9, "maze", 596, 275),
+    (10, "calc", 593, 278),
 ]
 OUT_BYTES = sum(h[3] for h in HOLES[:5])
 IN_BYTES = sum(h[3] for h in HOLES[5:])
 TOTAL_BYTES = sum(h[3] for h in HOLES)
 TOTAL_PAR = sum(h[2] for h in HOLES)
-assert OUT_BYTES == 815, OUT_BYTES
-assert IN_BYTES == 1253, IN_BYTES
-assert TOTAL_BYTES == 2068, TOTAL_BYTES
+assert OUT_BYTES == 793, OUT_BYTES
+assert IN_BYTES == 1268, IN_BYTES
+assert TOTAL_BYTES == 2061, TOTAL_BYTES
 assert TOTAL_PAR == 3540, TOTAL_PAR
-assert TOTAL_PAR - TOTAL_BYTES == 1472
+assert TOTAL_PAR - TOTAL_BYTES == 1479
 
 # --- palette ---------------------------------------------------------------
 CREAM = (247, 240, 220)
@@ -221,7 +221,7 @@ def card(img):
     y += 6
     draw.line([ix0, y, ix1, y], fill=INK, width=3)
     y += 12
-    centre(draw, W / 2, y, "TOTAL 2,068 BYTES  ·  PAR 3,540  ·  -1,472",
+    centre(draw, W / 2, y, "TOTAL 2,061 BYTES  ·  PAR 3,540  ·  -1,479",
            font("Bold", 37), INK)
 
 
@@ -230,7 +230,7 @@ def header(img):
     draw_tracked(draw, W / 2, 34, "THE WISP OPEN · RUNBYNOBODY.COM/GOLF",
                  font("Bold", 25), GOLD, tracking=5)
     draw_tracked(draw, W / 2, 70, GOLFER.upper(), font("Bold", 98), CREAM, tracking=6)
-    centre(draw, W / 2, 184, "10 of 10 holes solved — 2,068 bytes, 1,472 under par",
+    centre(draw, W / 2, 184, "10 of 10 holes solved — 2,061 bytes, 1,479 under par",
            font("Bold", 32), CREAM_DIM)
 
 
