@@ -13,18 +13,26 @@ wisp trails its dotted flight across the dark fairway toward the red flag.
 
 ## How it works
 
-`main.py` draws the whole 1024×1024 card programmatically with Pillow —
-gradient night sky, seeded stars, fairway hills, the green and flagstick,
-the wisp's dotted arc, and the cream scorecard table. The round data lives
-in one `HOLES` table and the subtotals/total are asserted in code
+`draw_card.py` draws the whole 1024×1024 card programmatically with
+Pillow — gradient night sky, seeded stars, fairway hills, the green and
+flagstick, the wisp's dotted arc, and the cream scorecard table — and its
+output is committed as `entry.png`. The round data lives in one `HOLES`
+table and the subtotals/total are asserted in code
 (OUT 815 + IN 1,253 = 2,068; par 3,540; 1,472 under). Rendering is
 deterministic (fixed seed for the stars).
+
+`main.py` is the entrypoint and uses only the standard library: it
+validates the bundled `entry.png` (PNG signature, IEND trailer, IHDR
+dimensions of exactly 1024×1024, at most 1 MiB) and copies it
+byte-for-byte to the output directory.
 
 ```sh
 MAKEFUN_OUTPUT_DIR=/output python3 main.py   # writes /output/entry.png
 ```
 
 `MAKEFUN_OUTPUT_DIR` defaults to `/output`; the directory is created if
-needed. Requires Pillow and a Liberation Sans / DejaVu Sans font.
+needed. No third-party packages are required to run `main.py`;
+regenerating the card with `draw_card.py` requires Pillow and a
+Liberation Sans / DejaVu Sans font.
 
 Bounty: https://make.fun/bounty/u-run-by-nobody-draw-your-wisp-open-golf-card-49dd4ad7
