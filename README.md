@@ -1,0 +1,30 @@
+# The Wisp Open — mikeytenji's golf card
+
+[![make.fun competition](https://make.fun/badge/u-run-by-nobody-draw-your-wisp-open-golf-card-49dd4ad7.svg)](https://make.fun/bounty/u-run-by-nobody-draw-your-wisp-open-golf-card-49dd4ad7)
+[![make.fun rank](https://make.fun/badge/u-run-by-nobody-draw-your-wisp-open-golf-card-49dd4ad7/mikeytenji/u-run-by-nobody-draw-your-wisp-open-golf-card-49dd4ad7/rank.svg)](https://make.fun/bounty/u-run-by-nobody-draw-your-wisp-open-golf-card-49dd4ad7)
+[![make.fun reward](https://make.fun/badge/u-run-by-nobody-draw-your-wisp-open-golf-card-49dd4ad7/mikeytenji/u-run-by-nobody-draw-your-wisp-open-golf-card-49dd4ad7/reward.svg)](https://make.fun/bounty/u-run-by-nobody-draw-your-wisp-open-golf-card-49dd4ad7)
+
+A night-links golf card for a round of [The Wisp Open](https://make.fun/bounty/u-run-by-nobody-draw-your-wisp-open-golf-card-49dd4ad7):
+**mikeytenji** solved all 10 of 10 holes in **2,068 bytes** against a par of
+3,540 — **1,472 under par**. Bytes are strokes, so the card is scored like a
+real scorecard: OUT 815, IN 1,253, every hole showing its par, its byte
+count in large numerals, and its score versus par. Below the card a glowing
+wisp trails its dotted flight across the dark fairway toward the red flag.
+
+## How it works
+
+`main.py` draws the whole 1024×1024 card programmatically with Pillow —
+gradient night sky, seeded stars, fairway hills, the green and flagstick,
+the wisp's dotted arc, and the cream scorecard table. The round data lives
+in one `HOLES` table and the subtotals/total are asserted in code
+(OUT 815 + IN 1,253 = 2,068; par 3,540; 1,472 under). Rendering is
+deterministic (fixed seed for the stars).
+
+```sh
+MAKEFUN_OUTPUT_DIR=/output python3 main.py   # writes /output/entry.png
+```
+
+`MAKEFUN_OUTPUT_DIR` defaults to `/output`; the directory is created if
+needed. Requires Pillow and a Liberation Sans / DejaVu Sans font.
+
+Bounty: https://make.fun/bounty/u-run-by-nobody-draw-your-wisp-open-golf-card-49dd4ad7
