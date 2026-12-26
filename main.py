@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""The Wisp Open golf card for mikeytenji: entrypoint.
+"""The Wisp Open golf card for mikeytenji: entrypoint (v2 card).
 
-The card image itself is drawn by draw_card.py (Pillow, run at build time)
-and committed as entry.png: a 1024x1024 night-links scorecard showing the
+The card image is drawn by draw_card.py (Pillow, run at build time) and
+committed as entry.png: a 1024x1024 night-links scorecard showing the
 golfer's name, all ten holes solved, the par of each hole and the byte
-count of each program, 2,061 bytes against a par of 3,540. Every byte
-count was verified locally with the official Wisp Open kit (try.py,
-examples plus 40 random inputs per hole, all right).
+count of each program, 2,061 bytes against a par of 3,540. The wisp
+itself — a glowing character with a dotted flight trail and a tiny
+club — flies in below the card toward the flag.
 
 This entrypoint uses only the standard library, so it runs in any bare
 Python sandbox: it validates the bundled entry.png (PNG signature, IEND
@@ -54,9 +54,6 @@ def validate_png(path):
         raise SystemExit("entry.png does not start with the PNG signature")
     if b"IEND" not in data[-16:]:
         raise SystemExit("entry.png has no IEND trailer; it is truncated")
-    # IHDR is the first chunk: width and height are big-endian uint32
-    # at byte offsets 16 and 20, right after the signature, the chunk
-    # length and the chunk type.
     width, height = struct.unpack(">II", data[16:24])
     if (width, height) != EXPECTED_SIZE:
         raise SystemExit(
